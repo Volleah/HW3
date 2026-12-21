@@ -1,5 +1,7 @@
 package il.ac.tau.cs.software1.polynomial;
 
+import java.util.Arrays;
+
 /*
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
  */
@@ -7,11 +9,14 @@ public class Polynomial {
 
 	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
 
+	private double[] Poly;
+	private int Multiplier;
+
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		// TODO (Question 1): implement
+		this.Poly=new double[1];
 	}
 
 	/*
@@ -22,16 +27,27 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		// TODO (Question 1): implement
+		int i=coefficients.length-1;
+		while(i>-1&&coefficients[i]==0)
+		{
+			i--;
+		}
+		this.Poly=Arrays.copyOf(coefficients, i);
 	}
+
+	
 
 	/*
 	 * Returns the degree of this polynomial: the largest exponent whose coefficient is not 0.
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
-		return 0;
+		int i=this.Poly.length-1;
+		while(i>-1&&this.Poly[i]==0)
+		{
+			i--;
+		}
+		return i;
 	}
 
 	/*
@@ -41,8 +57,9 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		// TODO (Question 1): implement
-		return 0.0;
+		if (n>getDegree())
+			return 0.0;
+		return Poly[n];
 	}
 
 	/*
@@ -52,7 +69,23 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		int degree = getDegree();
+		if (n>degree&&c!=0)
+			changePolyLength(n);
+		this.Poly[n]=c;
+	}
+
+	private void changePolyLength(int n)
+	{
+		double[] newPoly = new double[n];
+		int i=0;
+		for (double coefficient : this.Poly)
+		{
+			newPoly[i]=coefficient;
+			i++;
+		}
+		
+		this.Poly=newPoly;
 	}
 
 	/*
@@ -61,8 +94,18 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+
+		int thisDegree=getDegree();
+		int otherDegree=polynomial.getDegree();
+		int i= (thisDegree<=otherDegree) ? otherDegree : thisDegree;
+		while (polynomial.getCoefficient(i)==-getCoefficient(i))
+			i--;  
+		double[] newCoefficients=new double[i];
+		while (i>-1)
+		{
+			newCoefficients[i]=polynomial.getCoefficient(i)+getCoefficient(i);
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
@@ -71,16 +114,28 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		if (a==0)
+			return new Polynomial();
+		int i=getDegree();
+		double[] newCoefficients = new double[i];
+		while (i>-1)
+		{
+			newCoefficients[i]=getCoefficient(i)*a;
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		int degree=getDegree();
+		double res=0;
+		for (int i=0;i<degree;i++)
+		{
+			res+= getCoefficient(i)*Math.pow(x, i);
+		}
+		return res;
 	}
 
 	/*
