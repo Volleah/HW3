@@ -42,7 +42,7 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		int i=this.Poly.length-1;
+		int i=this.Poly.length;
 		while(i>-1&&this.Poly[i]==0)
 		{
 			i--;
@@ -59,7 +59,7 @@ public class Polynomial {
 	public double getCoefficient(int n) {
 		if (n>getDegree())
 			return 0.0;
-		return Poly[n];
+		return this.Poly[n];
 	}
 
 	/*
@@ -79,7 +79,7 @@ public class Polynomial {
 	{
 		double[] newPoly = new double[n];
 		int degree=getDegree();
-		for (int i=0;i<degree;i++)
+		for (int i=0;i<=degree;i++)
 			newPoly[i]=getCoefficient(i);
 		
 		this.Poly=newPoly;
