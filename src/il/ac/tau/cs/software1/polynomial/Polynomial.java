@@ -83,7 +83,7 @@ public class Polynomial {
 	public void setCoefficient(int n, double c) {
 		if (n>Degree&&c!=0)
 		{
-			double[] newPoly = new double[n];
+			double[] newPoly = new double[n+1];
 			int i=0;
 			while (i<=Degree)
 			{
