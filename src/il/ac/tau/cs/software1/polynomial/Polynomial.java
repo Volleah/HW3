@@ -2,6 +2,7 @@ package il.ac.tau.cs.software1.polynomial;
 
 import java.util.Arrays;
 
+
 /*
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
  */
@@ -42,7 +43,7 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		for (int i=Poly.length;i>-1;i--)
+		for (int i=Poly.length-1;i>-1;i--)
 		{
 			if (Poly[i]!=0)
 				return i+1;
