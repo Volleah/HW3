@@ -180,6 +180,7 @@ public class Polynomial {
 	 */
 	public boolean isExtrema(double x) {
 		Polynomial firstDerivative = getFirstDerivation();
-		return firstDerivative.computePolynomial(x)==0;
+		Polynomial secondDerivative = firstDerivative.getFirstDerivation();
+		return (firstDerivative.computePolynomial(x)==0)&&(secondDerivative.computePolynomial(x)!=0);
 	}
 }
