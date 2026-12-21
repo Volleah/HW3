@@ -88,6 +88,7 @@ public class Polynomial {
 			while (i<=Degree)
 			{
 				newPoly[i]=getCoefficient(i);
+				i++;
 			}
 			this.Degree=n;
 			newPoly[n]=c;
