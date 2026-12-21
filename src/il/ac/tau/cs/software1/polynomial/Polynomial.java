@@ -47,7 +47,7 @@ public class Polynomial {
 		{
 			i--;
 		}
-		return i;
+		return i+1;
 	}
 
 	/*
