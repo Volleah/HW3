@@ -163,8 +163,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		double[] newCoefficients = new double[Degree];
+		for (int i=1;i<=Degree;i++)
+		{
+			newCoefficients[i-1]=getCoefficient(i)*i;
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
