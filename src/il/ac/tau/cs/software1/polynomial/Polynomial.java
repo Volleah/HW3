@@ -11,13 +11,14 @@ public class Polynomial {
 	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
 
 	private double[] Poly;
-	private int Multiplier;
+	private int Degree;
 
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
 		this.Poly=new double[1];
+		this.Degree=0;
 	}
 
 	/*
@@ -33,7 +34,16 @@ public class Polynomial {
 		{
 			i--;
 		}
-		this.Poly=Arrays.copyOf(coefficients, i);
+		if (i==-1)
+		{
+			this.Poly=new double[1];
+			this.Degree=0;
+		}
+		else
+		{
+			this.Poly=Arrays.copyOf(coefficients, i+1);
+			this.Degree=i;
+		}
 	}
 
 	
@@ -43,13 +53,7 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		for (int i=Poly.length-1;i>-1;i--)
-		{
-			if (Poly[i]!=0)
-				return i+1;
-
-		}
-		return 0;
+		return Degree;
 	}
 
 	/*
@@ -59,10 +63,10 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		int degree = getDegree();
-		if (degree==0||n>degree)
+
+		if (Degree==0||n>Degree)
 			return 0.0;
-		return this.Poly[n-1];
+		return this.Poly[n];
 	}
 
 	/*
@@ -72,19 +76,19 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		int degree = getDegree();
-		if (n>degree&&c!=0)
+		if (n>Degree&&c!=0)
+		{
 			changePolyLength(n);
+			this.Degree=n;
+		}
 		this.Poly[n]=c;	
 	}
 
 	private void changePolyLength(int n)
 	{
 		double[] newPoly = new double[n];
-		int degree=getDegree();
-		for (int i=0;i<degree;i++)
+		for (int i=0;i<Degree;i++)
 			newPoly[i]=getCoefficient(i);
-		
 		this.Poly=newPoly;
 	}
 
@@ -94,10 +98,7 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-
-		int thisDegree=getDegree();
-		int otherDegree=polynomial.getDegree();
-		int i= (thisDegree<=otherDegree) ? otherDegree : thisDegree;
+		int i= (this.Degree<=polynomial.Degree) ? polynomial.Degree : this.Degree;
 		while (polynomial.getCoefficient(i)==-getCoefficient(i))
 			i--;  
 		double[] newCoefficients=new double[i];
