@@ -72,17 +72,15 @@ public class Polynomial {
 		int degree = getDegree();
 		if (n>degree&&c!=0)
 			changePolyLength(n);
-		this.Poly[n]=c;
+		this.Poly[n]=c;	
 	}
 
 	private void changePolyLength(int n)
 	{
 		double[] newPoly = new double[n];
-		int i=0;
-		for (double coefficient : this.Poly)
-		{
-			newPoly[i]=coefficient;
-			i++;
+		int degree=getDegree();
+		for (int i=0;i<degree;i++)
+			newPoly[i]=getCoefficient(i);
 		}
 		
 		this.Poly=newPoly;
