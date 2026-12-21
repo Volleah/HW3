@@ -45,7 +45,7 @@ public class Polynomial {
 		for (int i=Poly.length;i>-1;i--)
 		{
 			if (Poly[i]!=0)
-				return i;
+				return i+1;
 
 		}
 		return 0;
@@ -58,7 +58,8 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		if (n>getDegree())
+		int degree = getDegree();
+		if (degree==0||n>degree)
 			return 0.0;
 		return this.Poly[n];
 	}
