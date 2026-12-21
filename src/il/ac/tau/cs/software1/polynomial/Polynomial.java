@@ -29,11 +29,7 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		int i=coefficients.length-1;
-		while(i>-1&&coefficients[i]==0)
-		{
-			i--;
-		}
+		int i=findDegree(coefficients);
 		if (i==-1)
 		{
 			this.Poly=new double[1];
@@ -44,6 +40,15 @@ public class Polynomial {
 			this.Poly=Arrays.copyOf(coefficients, i+1);
 			this.Degree=i;
 		}
+	}
+
+	private int findDegree(double[] array){
+		int i=array.length-1;
+		while(i>-1&&array[i]==0)
+		{
+			i--;
+		}
+		return i;
 	}
 
 	
@@ -78,18 +83,25 @@ public class Polynomial {
 	public void setCoefficient(int n, double c) {
 		if (n>Degree&&c!=0)
 		{
-			changePolyLength(n);
+			double[] newPoly = new double[n];
+			int i=0;
+			while (i<=Degree)
+			{
+				newPoly[i]=getCoefficient(i);
+			}
 			this.Degree=n;
+			newPoly[n]=c;
+			this.Poly=newPoly;
 		}
-		this.Poly[n]=c;	
-	}
-
-	private void changePolyLength(int n)
-	{
-		double[] newPoly = new double[n];
-		for (int i=0;i<Degree;i++)
-			newPoly[i]=getCoefficient(i);
-		this.Poly=newPoly;
+		else if (n==Degree&&c==0)
+		{
+			this.Poly[n]=0;
+			Degree=findDegree(this.Poly);
+		}
+		else
+		{
+			this.Poly[n]=c;
+		}
 	}
 
 	/*
