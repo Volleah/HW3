@@ -81,7 +81,6 @@ public class Polynomial {
 		int degree=getDegree();
 		for (int i=0;i<degree;i++)
 			newPoly[i]=getCoefficient(i);
-		}
 		
 		this.Poly=newPoly;
 	}
