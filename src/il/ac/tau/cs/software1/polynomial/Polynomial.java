@@ -137,6 +137,7 @@ public class Polynomial {
 		while (i>-1)
 		{
 			newCoefficients[i]=getCoefficient(i)*a;
+			i--;
 		}
 		return new Polynomial(newCoefficients);
 	}
