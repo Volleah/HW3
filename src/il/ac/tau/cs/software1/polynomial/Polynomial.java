@@ -75,7 +75,7 @@ public class Polynomial {
 		int degree = getDegree();
 		if (n>degree&&c!=0)
 			changePolyLength(n);
-		this.Poly[n-1]=c;	
+		this.Poly[n]=c;	
 	}
 
 	private void changePolyLength(int n)
