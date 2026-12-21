@@ -170,6 +170,8 @@ public class Polynomial {
 		}
 		return new Polynomial(newCoefficients);
 	}
+	/*
+	test failed for some reason */
 
 	/*
 	 * Returns true if and only if x is an extremum point (a local minimum or a local maximum)
