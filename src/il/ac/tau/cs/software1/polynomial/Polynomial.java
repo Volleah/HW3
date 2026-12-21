@@ -42,12 +42,13 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		int i=this.Poly.length;
-		while(i>-1&&this.Poly[i]==0)
+		for (int i=Poly.length;i>-1;i--)
 		{
-			i--;
+			if (Poly[i]!=0)
+				return i;
+
 		}
-		return i+1;
+		return 0;
 	}
 
 	/*
