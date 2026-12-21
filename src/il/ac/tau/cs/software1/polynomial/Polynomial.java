@@ -113,7 +113,7 @@ public class Polynomial {
 	public Polynomial adds(Polynomial polynomial) {
 		int i= (this.Degree<=polynomial.Degree) ? polynomial.Degree : this.Degree;
 		
-		double[] newCoefficients=new double[i];
+		double[] newCoefficients=new double[i+1];
 		
 		while (i>-1)
 		{
@@ -133,7 +133,7 @@ public class Polynomial {
 		if (a==0)
 			return new Polynomial();
 		int i=getDegree();
-		double[] newCoefficients = new double[i];
+		double[] newCoefficients = new double[i+1];
 		while (i>-1)
 		{
 			newCoefficients[i]=getCoefficient(i)*a;
@@ -147,7 +147,7 @@ public class Polynomial {
 	public double computePolynomial(double x) {
 		int degree=getDegree();
 		double res=0;
-		for (int i=0;i<degree;i++)
+		for (int i=0;i<=degree;i++)
 		{
 			res+= getCoefficient(i)*Math.pow(x, i);
 		}
