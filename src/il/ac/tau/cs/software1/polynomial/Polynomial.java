@@ -112,13 +112,15 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		int i= (this.Degree<=polynomial.Degree) ? polynomial.Degree : this.Degree;
-		while (polynomial.getCoefficient(i)==-getCoefficient(i))
-			i--;  
+		
 		double[] newCoefficients=new double[i];
+		
 		while (i>-1)
 		{
-			newCoefficients[i]=polynomial.getCoefficient(i)+getCoefficient(i);
+			newCoefficients[i]=getCoefficient(i)+polynomial.getCoefficient(i);
+			i--;
 		}
+
 		return new Polynomial(newCoefficients);
 	}
 
