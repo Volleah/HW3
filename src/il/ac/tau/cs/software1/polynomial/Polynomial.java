@@ -69,7 +69,7 @@ public class Polynomial {
 	 */
 	public double getCoefficient(int n) {
 
-		if (Degree==0||n>Degree)
+		if (n>Degree)
 			return 0.0;
 		return this.Poly[n];
 	}
@@ -81,14 +81,14 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		if (n>Degree&&c!=0)
+		if (n>Degree)
 		{
+			if (c==0)
+				return;
 			double[] newPoly = new double[n+1];
-			int i=0;
-			while (i<=Degree)
+			for (int i=0;i<=Degree;i++)
 			{
 				newPoly[i]=getCoefficient(i);
-				i++;
 			}
 			this.Degree=n;
 			newPoly[n]=c;
@@ -97,7 +97,7 @@ public class Polynomial {
 		else if (n==Degree&&c==0)
 		{
 			this.Poly[n]=0;
-			Degree=findDegree(this.Poly);
+			Degree=Math.max(0, findDegree(this.Poly));
 		}
 		else
 		{
@@ -146,8 +146,6 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		if (this.Degree==1)
-			return getCoefficient(0);
 		int degree=getDegree();
 		double res=0;
 		for (int i=0;i<=degree;i++)
@@ -165,6 +163,8 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
+		if (Degree == 0)
+			return new Polynomial();
 		double[] newCoefficients = new double[Degree];
 		for (int i=1;i<=Degree;i++)
 		{
