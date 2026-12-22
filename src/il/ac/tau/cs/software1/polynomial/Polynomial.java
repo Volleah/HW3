@@ -146,7 +146,7 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		if (degree==1)
+		if (this.Degree==1)
 			return getCoefficient(0);
 		int degree=getDegree();
 		double res=0;
